@@ -6,14 +6,72 @@ import Footer from "@/components/Footer";
 import TyreBrands from "@/components/TyreBrands";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
+import { BUSINESS_ID } from "@/lib/businessSchema";
 import { siteConfig } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Mobile Tyre Fitting Caldicot | 24/7 Tyre Replacement",
-  description:
-    "Mobile tyre fitting in Caldicot for flat or damaged tyres. Get replacement tyres fitted directly at your location.",
-  alternates: { canonical: "https://rapid-tyres.com/mobile-tyre-fitting-caldicot" },
+const PAGE_URL = "https://rapid-tyres.com/mobile-tyre-fitting-caldicot";
+const TITLE = "Mobile Tyre Fitting Caldicot NP26 | Rapid Mobile Tyres";
+const DESCRIPTION =
+  "24/7 mobile tyre fitting in Caldicot, NP26: tyres replaced at home, at work, in car parks or at the roadside near the M48. Call 07494 247246.";
+const SOCIAL_IMAGE = "/rapid-mobile-tyres-open-graph.webp";
+
+const CALDICOT_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Caldicot,_Monmouthshire",
+  label: "Caldicot – Wikipedia",
 };
+const M48_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/M48_motorway",
+  label: "M48 motorway – Wikipedia",
+};
+const POSTCODE_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/NP_postcode_area",
+  label: "NP postcode area – Wikipedia",
+};
+const HIGHWAY_CODE_SOURCE = {
+  href: "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+  label: "The Highway Code, rules 275 to 287",
+};
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    images: [{ url: SOCIAL_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+};
+
+type Source = { href: string; label: string };
+
+function SourceLink({
+  href,
+  label,
+  className = "text-orange-500 hover:underline",
+}: Source & { className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  );
+}
+
+function faqWithSource(question: string, before: string, source: Source, after: string) {
+  return {
+    question,
+    answer: before + source.label + after,
+    answerContent: <>{before}<SourceLink {...source} />{after}</>,
+  };
+}
 
 const stats = [
   { value: "24/7", label: "Available, every day" },
@@ -60,7 +118,7 @@ const steps = [
   {
     title: "Share Your Exact Location",
     description:
-      "Because Caldicot includes both town streets and rural approach roads, an accurate postcode, road name or shared map location helps us reach you efficiently.",
+      "Because Caldicot includes both town streets and rural approach roads, an accurate postcode, road name or shared map location helps us reach you efficiently. Caldicot addresses are in the NP26 postcode district.",
   },
   {
     title: "We Bring the Tyre Fitting Equipment to You",
@@ -125,6 +183,33 @@ const faqs = [
     answer:
       "Your exact location is particularly important. Provide the road name, postcode, a nearby landmark or a shared map location pin along with your tyre size and vehicle details.",
   },
+  faqWithSource(
+    "Which postcode should I give you in Caldicot?",
+    "Caldicot is in the NP26 postcode district (",
+    POSTCODE_SOURCE,
+    "). Give us your full postcode, or the street and a nearby landmark, when you call 07494 247246.",
+  ),
+  faqWithSource(
+    "My tyre went on the M48 near Caldicot. What should I do?",
+    "Get yourself safe first. Take the next exit if you can. Otherwise, aim for an emergency area or the hard shoulder and pull over as far left as you safely can. Switch on your hazard lights. If you can leave the vehicle safely, get out away from traffic and wait clear of the car, behind a barrier if there is one. If you can't get out safely, keep your seat belt fastened and your hazards on, and call 999 for the police (",
+    HIGHWAY_CODE_SOURCE,
+    "). Once you are safe, call us with your direction of travel and the nearest junction or marker post. We only fit tyres where access is safe and permitted.",
+  ),
+  {
+    question: "Can you fit a tyre in a Caldicot car park or at the station?",
+    answer:
+      "Often, yes, if the car park allows it and there is safe space around the wheel. Tell us the name of the car park, the level or row and your registration, and check any car park rules first. If the space is too tight, we'll tell you when you call.",
+  },
+  {
+    question: "I'm on a space-saver spare. Can you replace the main tyre?",
+    answer:
+      "Yes. Space-saver spares are only meant for short distances at reduced speed, so check the limits printed on the wheel or in your handbook and don't treat it as a permanent fix. Call us with the size of the main tyre and we can arrange a replacement where the car is parked.",
+  },
+  {
+    question: "How much does mobile tyre fitting cost in Caldicot?",
+    answer:
+      "It depends on the tyre size, its load and speed rating, the brand and how many tyres you need. Call 07494 247246 with the size from the sidewall and we'll confirm what we have and the price before anyone sets off.",
+  },
 ];
 
 const areasServed = [
@@ -135,6 +220,48 @@ const areasServed = [
   { name: "Portskewett", href: null },
   { name: "Llanvaches", href: null },
 ];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": PAGE_URL + "#service",
+  name: "Mobile Tyre Fitting in Caldicot",
+  serviceType: "Mobile tyre fitting",
+  url: PAGE_URL,
+  description:
+    "Mobile tyre fitting for cars, vans and SUVs in Caldicot (NP26) and nearby Caerwent, Magor, Chepstow, Newport, Portskewett and Llanvaches. Flat, worn and damaged tyres are replaced at homes, workplaces, car parks and suitable roadside locations where access is safe.",
+  provider: { "@id": BUSINESS_ID },
+  areaServed: ["Caldicot", ...areasServed.map(({ name }) => name)].map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": PAGE_URL + "#faq",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://rapid-tyres.com" },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Areas We Serve",
+      item: "https://rapid-tyres.com/areas-we-cover",
+    },
+    { "@type": "ListItem", position: 3, name: "Caldicot", item: PAGE_URL },
+  ],
+};
 
 const locationPinSvg = (
   <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden>
@@ -149,6 +276,13 @@ const locationPinSvg = (
 export default function Page() {
   return (
     <>
+      {[serviceSchema, faqSchema, breadcrumbSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+      ))}
       <Header />
       <main>
         {/* Hero */}
@@ -491,16 +625,16 @@ export default function Page() {
                 Mobile Tyre Assistance Near the B4245 and M48 Corridor
               </h2>
               <p className="mb-4 text-zinc-300">
-                Caldicot sits close to the B4245 corridor, which connects the town with{" "}
+                Caldicot sits between Newport to the west and Chepstow to the east
+                {" ("}<SourceLink {...CALDICOT_SOURCE} className="text-orange-400 hover:underline" />
+                {"), "}with the B4245 running through the town towards{" "}
                 <Link href="/mobile-tyre-fitting-magor" className="text-orange-400 hover:underline">
                   Magor
-                </Link>{" "}
-                and{" "}
-                <Link href="/mobile-tyre-fitting-caerwent" className="text-orange-400 hover:underline">
-                  Caerwent
-                </Link>{" "}
-                to the west, and Newport towards the east. The M48 Severn Bridge corridor also
-                provides a route between this part of South Wales and the Bristol area.
+                </Link>{". "}The M48 Severn Bridge corridor also provides a route between this part
+                of South Wales and the Bristol area. The M48 passes Caldicot and rejoins the M4 at
+                junction 23 near Magor
+                {" ("}<SourceLink {...M48_SOURCE} className="text-orange-400 hover:underline" />
+                {")."}
               </p>
               <p className="mb-4 text-zinc-300">
                 Our mobile service can attend suitable locations in and around Caldicot, including
@@ -513,6 +647,63 @@ export default function Page() {
                 you more easily, particularly on rural stretches between villages.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-zinc-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Tyre Trouble on the M48 Near Caldicot
+            </h2>
+            <p className="mb-4 max-w-2xl text-zinc-600">
+              The M48 runs past Caldicot between the Severn Bridge and junction 23 of the M4 near
+              Magor{" ("}<SourceLink {...M48_SOURCE} />{"). "}If a tyre fails on it:
+            </p>
+            <ul className="max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li>
+                <strong>Leave at the next junction if you can.</strong>{" "}
+                If you can&apos;t leave the motorway, aim for an emergency area or the hard
+                shoulder and pull over as far left as you safely can.
+              </li>
+              <li>
+                <strong>Switch on your hazard lights.</strong>{" "}
+                If you can get out safely, leave by the side away from traffic and wait well clear
+                of the vehicle, behind a barrier if there is one.
+              </li>
+              <li>
+                <strong>Can&apos;t get out safely?</strong>{" "}
+                Stay in the vehicle, keep your seat belt fastened and your hazards on, and call
+                <strong>{" "}999</strong> for the police
+                {" ("}<SourceLink {...HIGHWAY_CODE_SOURCE} />{")."}
+              </li>
+              <li>
+                <strong>Once you&apos;re somewhere safe, call 07494 247246</strong>{" "}
+                with your direction (towards the Severn Bridge or towards the M4) and the nearest
+                junction or marker post. We only fit tyres where access is safe and permitted,
+                and we&apos;ll tell you if the spot isn&apos;t.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Flat Tyre in a Caldicot Car Park or at the Station
+            </h2>
+            <p className="mb-4 max-w-2xl text-zinc-600">
+              A tyre that has gone down while the car was parked — at the shops, at work or at
+              Caldicot station — can usually be replaced where it stands, as long as there is
+              room around the wheel and the car park allows the work. When you call, tell us:
+            </p>
+            <ul className="max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li><strong>the car park name, level or row,</strong>{" "}and your registration;</li>
+              <li>
+                <strong>whether there is space on the side of the flat tyre</strong>{" "}
+                (if the car is tight against a wall or kerb, leave it parked and tell us when you call);
+              </li>
+              <li><strong>any height barrier or opening times</strong>{" "}for the car park.</li>
+            </ul>
           </div>
         </section>
 
@@ -662,6 +853,30 @@ export default function Page() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Caldicot, NP26: Give Us the Postcode
+            </h2>
+            <p className="max-w-2xl text-zinc-600">
+              Caldicot addresses are in the <strong>NP26 postcode district</strong>
+              {" ("}<SourceLink {...POSTCODE_SOURCE} />{"). "}A full postcode, or a street name
+              with a landmark such as the castle or the station, gets the technician to the right
+              place first time. If you are on a road between villages, a shared map pin works best.
+              For other options, see{" "}
+              <Link href="/emergency-mobile-tyre-fitting-bristol" className="text-orange-500 hover:underline">
+                emergency tyre fitting
+              </Link>{", "}
+              <Link href="/tyre-replacement-at-home-bristol" className="text-orange-500 hover:underline">
+                tyre replacement at home
+              </Link>{" "}and, for working vans,{" "}
+              <Link href="/mobile-van-tyre-fitting-bristol" className="text-orange-500 hover:underline">
+                mobile van tyre fitting
+              </Link>{"."}
+            </p>
           </div>
         </section>
 
@@ -819,7 +1034,9 @@ export default function Page() {
 
         <Testimonials />
 
-        <Faq items={faqs} />
+        <div id="faq">
+          <Faq items={faqs} renderAllAnswers />
+        </div>
 
         {/* Final CTA */}
         <section className="relative bg-zinc-900 py-20 text-white overflow-hidden">
