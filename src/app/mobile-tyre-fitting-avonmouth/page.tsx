@@ -6,16 +6,67 @@ import Footer from "@/components/Footer";
 import TyreBrands from "@/components/TyreBrands";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
+import { BUSINESS_ID } from "@/lib/businessSchema";
 import { siteConfig } from "@/lib/data";
 
+const PAGE_URL = "https://rapid-tyres.com/mobile-tyre-fitting-avonmouth";
+const TITLE = "Mobile Tyre Fitting Avonmouth BS11 | Rapid Mobile Tyres";
+const DESCRIPTION =
+  "24/7 mobile tyre fitting in Avonmouth, BS11: tyres replaced at home, at work, on industrial sites or roadside. Based in Shirehampton. Call 07494 247246.";
+const SOCIAL_IMAGE = "/rapid-mobile-tyres-open-graph.webp";
+const AVONMOUTH_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Avonmouth",
+  label: "Avonmouth – Wikipedia",
+};
+const BRIDGE_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Avonmouth_Bridge",
+  label: "Avonmouth Bridge",
+};
+const HIGHWAY_CODE_SOURCE = {
+  href: "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+  label: "The Highway Code, rules 275 to 287",
+};
+
 export const metadata: Metadata = {
-  title: "Mobile Tyre Fitting Avonmouth | 24/7 Tyre Service",
-  description:
-    "Mobile tyre fitting in Avonmouth for cars and vans. Get flat or damaged tyres replaced at your location.",
-  alternates: {
-    canonical: "https://rapid-tyres.com/mobile-tyre-fitting-avonmouth",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    images: [{ url: SOCIAL_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
 };
+
+type Source = { href: string; label: string };
+
+function SourceLink({
+  href,
+  label,
+  className = "text-orange-500 hover:underline",
+}: Source & { className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  );
+}
+
+function faqWithSource(question: string, before: string, source: Source, after: string) {
+  return {
+    question,
+    answer: before + source.label + after,
+    answerContent: <>{before}<SourceLink {...source} />{after}</>,
+  };
+}
 
 const stats = [
   { value: "24/7", label: "Available, every day" },
@@ -142,6 +193,33 @@ const faqs = [
     answer:
       "Give us your tyre size, vehicle details and exact location. For an industrial site, include the unit or entrance if relevant. For a roadside callout, provide the road, direction of travel and nearest junction where possible.",
   },
+  faqWithSource(
+    "Where are you based?",
+    "Rapid Mobile Tyres is based at Ryeleaze, Shirehampton, Bristol BS11 9FN, in the same BS11 postcode district as Avonmouth (",
+    AVONMOUTH_SOURCE,
+    "). We cover Avonmouth, Shirehampton and the other places listed on this page.",
+  ),
+  {
+    question: "Do you cover Severn Beach, Pilning and Easter Compton?",
+    answer:
+      "Yes. Severn Beach, Pilning, Redwick, Easter Compton and Hallen are in our Avonmouth coverage list, along with Chittening. Give us the postcode or a shared location when you call 07494 247246.",
+  },
+  faqWithSource(
+    "My tyre went on the M5 near the Avonmouth Bridge. What should I do?",
+    "Your safety comes first. Leave at the next exit or pull into a service area if you can. Otherwise, pull as far left as you safely can into an emergency area or onto the hard shoulder. Put your hazard lights on. If it's safe to get out, use the side away from traffic and wait well away from the vehicle, behind a barrier where there is one. If you can't get out safely, stay belted in with your hazard lights on and call 999 for the police (",
+    HIGHWAY_CODE_SOURCE,
+    "). Once you are safe, call us. We fit tyres only where access is safe and permitted.",
+  ),
+  {
+    question: "I picked up a screw on an industrial site. Should I pull it out?",
+    answer:
+      "No. Leave it where it is and check whether the tyre is losing air once the vehicle is safely parked. If the tyre is going soft, leave the vehicle parked. Call us with the tyre size and your location, and we can arrange a replacement tyre where the vehicle is parked.",
+  },
+  {
+    question: "How much does mobile tyre fitting cost in Avonmouth?",
+    answer:
+      "It depends on the tyre size, load and speed rating, the brand you choose and how many tyres you need. Call 07494 247246 with the size from the sidewall and we'll confirm availability and the price before anyone sets off.",
+  },
 ];
 
 const areasServed = [
@@ -159,6 +237,48 @@ const areasServed = [
   { name: "Severn Beach", href: null },
 ];
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": PAGE_URL + "#service",
+  name: "Mobile Tyre Fitting in Avonmouth",
+  serviceType: "Mobile tyre fitting",
+  url: PAGE_URL,
+  description:
+    "Mobile tyre fitting for cars, vans and SUVs in Avonmouth (BS11) and nearby areas, including Chittening, Shirehampton, Lawrence Weston, Henbury, Kingsweston, Sea Mills, Coombe Dingle, Hallen, Easter Compton, Pilning, Redwick and Severn Beach. Flat, worn and damaged tyres are replaced at homes, workplaces, industrial sites and suitable roadside locations where access is safe.",
+  provider: { "@id": BUSINESS_ID },
+  areaServed: ["Avonmouth", ...areasServed.map(({ name }) => name)].map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": PAGE_URL + "#faq",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://rapid-tyres.com" },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Areas We Serve",
+      item: "https://rapid-tyres.com/areas-we-cover",
+    },
+    { "@type": "ListItem", position: 3, name: "Avonmouth", item: PAGE_URL },
+  ],
+};
+
 const locationPinSvg = (
   <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden>
     <path
@@ -172,6 +292,13 @@ const locationPinSvg = (
 export default function Page() {
   return (
     <>
+      {[serviceSchema, faqSchema, breadcrumbSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+      ))}
       <Header />
       <main>
         {/* Hero */}
@@ -253,6 +380,8 @@ export default function Page() {
                   Avonmouth can attend suitable locations and carry out the fitting where the
                   vehicle is already parked — useful for local residents as well as commuters,
                   tradespeople and drivers working around Avonmouth&apos;s commercial areas.
+                  We&apos;re based at Ryeleaze in Shirehampton, in the same BS11 postcode district
+                  as Avonmouth{" ("}<SourceLink {...AVONMOUTH_SOURCE} />{")."}
                 </p>
                 <div className="space-y-6">
                   <div className="flex gap-4">
@@ -536,8 +665,10 @@ export default function Page() {
                 Avonmouth&apos;s road network also serves a substantial concentration of warehouses
                 and distribution facilities around Avonmouth Road, Third Way, Kings Weston Lane and
                 the wider Avonmouth/Severnside area, with further industrial development extending
-                towards the M49. Tyre problems here can affect commercial vehicles as well as
-                everyday motorists.
+                towards the M49. The M5 runs through Avonmouth, with junctions onto the A4 and the
+                M49, and crosses the River Avon on the{" "}
+                <SourceLink {...BRIDGE_SOURCE} className="text-orange-400 hover:underline" />
+                {". "}Tyre problems here can affect commercial vehicles as well as everyday motorists.
               </p>
               <p className="mb-4 text-zinc-300">
                 Our mobile tyre service can attend suitable accessible locations around Avonmouth
@@ -555,6 +686,43 @@ export default function Page() {
                 safety guidance first and only arrange fitting where access is safe and permitted.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-zinc-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Tyre Failure on the M5 or the Avonmouth Bridge
+            </h2>
+            <p className="mb-4 max-w-2xl text-zinc-600">
+              The M5 crosses the River Avon on the Avonmouth Bridge, with junctions for the A4
+              Portway and the M49 close by{" ("}<SourceLink {...AVONMOUTH_SOURCE} />
+              {"). "}If a tyre fails on this stretch:
+            </p>
+            <ul className="max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li>
+                <strong>Leave at the next exit or pull into a service area if you can.</strong>{" "}
+                If you cannot leave the motorway, pull into an emergency area or onto the hard
+                shoulder if you can do so safely. Stop as far left as you can and turn your
+                wheels to the left.
+              </li>
+              <li>
+                <strong>Put your hazard lights on.</strong>{" "}
+                If it&apos;s safe to get out, use the side away from traffic. Wait well away
+                from the vehicle, behind a barrier where there is one.
+              </li>
+              <li>
+                <strong>If you can&apos;t get out safely, stay in the vehicle</strong>{" "}
+                with your seat belt and hazard lights on. Call 999 immediately and ask for the
+                police{" ("}<SourceLink {...HIGHWAY_CODE_SOURCE} />{")."}
+              </li>
+              <li>
+                <strong>Once you&apos;re safe, call 07494 247246</strong>{" "}
+                with the motorway, direction and the nearest junction or marker post. We only
+                fit tyres where access is safe and permitted. If the location isn&apos;t safe
+                to work, we&apos;ll tell you.
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -712,6 +880,34 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Screws, Nails and Debris on Industrial Sites
+            </h2>
+            <p className="mb-4 max-w-2xl text-zinc-600">
+              Yards, loading bays and access roads around Avonmouth&apos;s warehouses can leave
+              screws, nails and other debris in a tyre. If you spot one:
+            </p>
+            <ul className="max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li><strong>Don&apos;t pull it out.</strong>{" "}It may be slowing the leak.</li>
+              <li>
+                <strong>Check the pressure</strong>{" "}and look at the sidewall for cuts or
+                bulges once the vehicle is safely parked.
+              </li>
+              <li>
+                <strong>Leave the vehicle parked if the tyre is going soft,</strong>{" "}
+                especially if it&apos;s a loaded van.
+              </li>
+              <li>
+                <strong>Call us from where the vehicle is parked,</strong>{" "}
+                with the tyre size and the site&apos;s unit or gate details, and we can arrange
+                a replacement tyre on site where it&apos;s safe and permitted.
+              </li>
+            </ul>
+          </div>
+        </section>
+
         {/* Areas Served */}
         <section className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -733,6 +929,9 @@ export default function Page() {
                 area. If you are on an industrial estate, at the port, or just outside Avonmouth
                 itself, provide your full postcode or shared location so current coverage can be
                 confirmed.
+                Give us the postcode when you call: Avonmouth and Shirehampton are BS11, and for
+                the villages towards Severn Beach a postcode or shared location helps the technician
+                find you.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -755,6 +954,31 @@ export default function Page() {
                 )
               )}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Based in Shirehampton, Next Door to Avonmouth
+            </h2>
+            <p className="max-w-2xl text-zinc-600">
+              Rapid Mobile Tyres is based at Ryeleaze, Shirehampton, Bristol BS11 9FN.
+              Avonmouth, Shirehampton and the western part of Lawrence Weston share the BS11
+              postcode district and the same Bristol City Council ward
+              {" ("}<SourceLink {...AVONMOUTH_SOURCE} />{"), "}so Avonmouth&apos;s residential
+              streets and industrial estates are part of our local area. For other parts of Bristol,
+              see{" "}
+              <Link href="/mobile-tyre-fitting" className="text-orange-500 hover:underline">
+                mobile tyre fitting in Bristol
+              </Link>{", "}
+              <Link href="/tyre-replacement-at-home-bristol" className="text-orange-500 hover:underline">
+                tyre replacement at home
+              </Link>{" "}and, for working vans,{" "}
+              <Link href="/mobile-van-tyre-fitting-bristol" className="text-orange-500 hover:underline">
+                mobile van tyre fitting
+              </Link>{"."}
+            </p>
           </div>
         </section>
 
@@ -864,7 +1088,9 @@ export default function Page() {
 
         <Testimonials />
 
-        <Faq items={faqs} />
+        <div id="faq">
+          <Faq items={faqs} renderAllAnswers />
+        </div>
 
         {/* Final CTA */}
         <section className="relative bg-zinc-900 py-20 text-white overflow-hidden">
