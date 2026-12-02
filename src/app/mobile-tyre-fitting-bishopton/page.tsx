@@ -6,16 +6,64 @@ import Footer from "@/components/Footer";
 import TyreBrands from "@/components/TyreBrands";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
+import { BUSINESS_ID } from "@/lib/businessSchema";
 import { siteConfig } from "@/lib/data";
 
+const PAGE_URL = "https://rapid-tyres.com/mobile-tyre-fitting-bishopton";
+const TITLE = "Mobile Tyre Fitting Bishopston BS7 | Rapid Mobile Tyres";
+const DESCRIPTION =
+  "24/7 mobile tyre fitting in Bishopston, Bristol BS7: tyres replaced at home, at work or on the street off Gloucester Road. Call 07494 247246.";
+const SOCIAL_IMAGE = "/rapid-mobile-tyres-open-graph.webp";
+
+const BISHOPSTON_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Bishopston,_Bristol",
+  label: "Bishopston, Bristol – Wikipedia",
+};
+const BISHOPTON_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Bishopton,_Renfrewshire",
+  label: "Bishopton – Wikipedia",
+};
+const GLOUCESTER_ROAD_SOURCE = {
+  href: "https://en.wikipedia.org/wiki/Gloucester_Road,_Bristol",
+  label: "Gloucester Road, Bristol – Wikipedia",
+};
+const HIGHWAY_CODE_SOURCE = {
+  href: "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+  label: "The Highway Code, rules 275 to 287",
+};
+
 export const metadata: Metadata = {
-  title: "Mobile Tyre Fitting Bishopton | 24/7 Tyre Replacement",
-  description:
-    "Need mobile tyre fitting in Bishopton? Get flat or damaged tyres replaced at home, work or a roadside location.",
-  alternates: {
-    canonical: "https://rapid-tyres.com/mobile-tyre-fitting-bishopton",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    images: [{ url: SOCIAL_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
 };
+
+type Source = { href: string; label: string };
+
+function SourceLink({
+  href,
+  label,
+  className = "text-orange-500 hover:underline",
+}: Source & { className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  );
+}
 
 const stats = [
   { value: "24/7", label: "Available, every day" },
@@ -29,21 +77,21 @@ const vehicleServices = [
     title: "Mobile Car Tyre Fitting",
     href: "/mobile-car-tyre-fitting-bristol",
     description:
-      "We provide mobile car tyre fitting in Bishopton for many common makes, models and tyre sizes. Whether you need to replace one damaged tyre or arrange a planned change, providing your tyre size when calling helps us check suitable availability before travelling.",
+      "We provide mobile car tyre fitting in Bishopston for many common makes, models and tyre sizes. Whether you need to replace one damaged tyre or arrange a planned change, providing your tyre size when calling helps us check suitable availability before travelling.",
     image: "/mobile-car-tyre-fitting-bmw-i3-bristol.webp",
   },
   {
     title: "Mobile Van Tyre Fitting",
     href: "/mobile-van-tyre-fitting-bristol",
     description:
-      "For tradespeople, delivery drivers and other van users, a tyre problem can affect more than the journey — it can interrupt the entire working day. Our mobile van tyre fitting in Bishopton brings replacement tyre fitting to your location, helping reduce the need to arrange recovery or take the vehicle to a depot.",
+      "For tradespeople, delivery drivers and other van users, a tyre problem can affect more than the journey — it can interrupt the entire working day. Our mobile van tyre fitting in Bishopston brings replacement tyre fitting to your location, helping reduce the need to arrange recovery or take the vehicle to a depot.",
     image: "/van-tyre-fitting-road-service-bristol.webp",
   },
   {
     title: "SUV & 4x4 Tyre Fitting",
     href: "/suv-tyre-fitting-bristol",
     description:
-      "SUVs and 4x4s can use larger tyre sizes and different load or performance specifications. Our SUV tyre fitting in Bishopton is available for suitable vehicles and tyre sizes. Providing the details printed on the existing tyre helps us identify an appropriate replacement.",
+      "SUVs and 4x4s can use larger tyre sizes and different load or performance specifications. Our SUV tyre fitting in Bishopston is available for suitable vehicles and tyre sizes. Providing the details printed on the existing tyre helps us identify an appropriate replacement.",
     image: "/suv-tyre-fitting-volkswagen-tiguan-bristol.webp",
   },
 ];
@@ -73,29 +121,29 @@ const steps = [
 
 const faqs = [
   {
-    question: "Do you provide 24 hour mobile tyre fitting in Bishopton?",
+    question: "Do you provide 24 hour mobile tyre fitting in Bishopston?",
     answer:
-      "Yes. Our 24 hour mobile tyre fitting in Bishopton is available day and night, subject to technician availability and the required tyre being available.",
+      "Yes. Our 24 hour mobile tyre fitting in Bishopston is available day and night, subject to technician availability and the required tyre being available.",
   },
   {
-    question: "How quickly can a mobile tyre fitter reach Bishopton?",
+    question: "How quickly can a mobile tyre fitter reach Bishopston?",
     answer:
       "Our usual arrival time is around 45–60 minutes, although traffic, your exact location and technician availability can affect the actual arrival time.",
   },
   {
     question: "Can you replace my tyre at home?",
     answer:
-      "Yes. Mobile tyre replacement in Bishopton can be carried out at a residential address where there is a safe and suitable working area around the vehicle.",
+      "Yes. Mobile tyre replacement in Bishopston can be carried out at a residential address where there is a safe and suitable working area around the vehicle.",
   },
   {
     question: "Do you provide roadside tyre assistance near Gloucester Road?",
     answer:
-      "We can provide roadside tyre assistance in Bishopton and around the local road network where access is safe and permitted. If the vehicle is stopped somewhere hazardous, follow the appropriate roadside safety guidance first.",
+      "We can provide roadside tyre assistance in Bishopston and around the local road network where access is safe and permitted. If the vehicle is stopped somewhere hazardous, follow the appropriate roadside safety guidance first.",
   },
   {
     question: "Can I arrange emergency tyre fitting late at night?",
     answer:
-      "Yes. Emergency tyre fitting in Bishopton is available 24/7, including evenings, nights and weekends, subject to technician availability.",
+      "Yes. Emergency tyre fitting in Bishopston is available 24/7, including evenings, nights and weekends, subject to technician availability.",
   },
   {
     question: "Do you offer mobile car tyre fitting?",
@@ -115,7 +163,7 @@ const faqs = [
   {
     question: "Can I book tyre replacement even if the tyre is not flat?",
     answer:
-      "Yes. Our mobile tyre service in Bishopton can also be used for planned tyre replacement when your tyres are worn or approaching the point where they need changing.",
+      "Yes. Our mobile tyre service in Bishopston can also be used for planned tyre replacement when your tyres are worn or approaching the point where they need changing.",
   },
   {
     question: "What should I tell you when requesting a callout?",
@@ -123,9 +171,56 @@ const faqs = [
       "Your exact location, tyre size and vehicle details are the most useful information. If you are stopped at the roadside, a postcode, road name or shared location can also help.",
   },
   {
-    question: "Do you cover areas surrounding Bishopton?",
+    question: "Do you cover areas surrounding Bishopston?",
     answer:
-      "Yes, our wider mobile service covers Bristol and surrounding areas. If you are outside the immediate Bishopton area, call with your postcode so availability can be confirmed.",
+      "Yes, our wider mobile service covers Bristol and surrounding areas. If you are outside the immediate Bishopston area, call with your postcode so availability can be confirmed.",
+  },
+  {
+    question: "Is this page for Bishopston in Bristol or Bishopton in Scotland?",
+    answer:
+      "This page is for Bishopston, the suburb in north Bristol around Gloucester Road (BS7) ("
+        + BISHOPSTON_SOURCE.label
+        + "). Bishopton near Erskine in Renfrewshire, Scotland ("
+        + BISHOPTON_SOURCE.label
+        + ") is outside the area we cover.",
+    answerContent: (
+      <>
+        {"This page is for Bishopston, the suburb in north Bristol around Gloucester Road (BS7) ("}
+        <SourceLink {...BISHOPSTON_SOURCE} />
+        {"). Bishopton near Erskine in Renfrewshire, Scotland ("}
+        <SourceLink {...BISHOPTON_SOURCE} />
+        {") is outside the area we cover."}
+      </>
+    ),
+  },
+  {
+    question: "How do I describe where my car is in Bishopston?",
+    answer:
+      "Give us the full BS7 postcode and the street name. On Gloucester Road, the name of the nearest shop helps; on a side street, tell us the house number and which side of the road the car is parked on. A shared map pin also works.",
+  },
+  {
+    question: "Can you change a tyre on a car parked on a narrow Bishopston street?",
+    answer:
+      "Often, yes. The technician needs safe room beside the flat tyre, so tell us if the car is tight against the kerb, a wall or another car. If there isn't room to work safely, we'll explain the options when you call.",
+  },
+  {
+    question: "My tyre went while I was driving on Gloucester Road. What should I do?",
+    answer:
+      "Stop as soon as you can do so safely, ideally in a quieter side street. Put your hazard lights on if you are causing an obstruction. If everyone can get out safely, use the pavement side and move away from the vehicle and traffic ("
+        + HIGHWAY_CODE_SOURCE.label
+        + "). Once you are safe, call 07494 247246 with the street name and a nearby landmark.",
+    answerContent: (
+      <>
+        {"Stop as soon as you can do so safely, ideally in a quieter side street. Put your hazard lights on if you are causing an obstruction. If everyone can get out safely, use the pavement side and move away from the vehicle and traffic ("}
+        <SourceLink {...HIGHWAY_CODE_SOURCE} />
+        {"). Once you are safe, call 07494 247246 with the street name and a nearby landmark."}
+      </>
+    ),
+  },
+  {
+    question: "Can you tell me the price before a technician comes out?",
+    answer:
+      "Yes. Read us the size from the tyre sidewall when you call 07494 247246 and we'll check what we have in stock and confirm the price before a technician sets off.",
   },
 ];
 
@@ -136,6 +231,48 @@ const areasServed = [
   { name: "Montpelier", href: null },
   { name: "Bristol", href: "/" },
 ];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": PAGE_URL + "#service",
+  name: "Mobile Tyre Fitting in Bishopston",
+  serviceType: "Mobile tyre fitting",
+  url: PAGE_URL,
+  description:
+    "Mobile tyre fitting for cars, vans and SUVs in Bishopston, Bristol (BS7) and nearby Horfield, St Andrew's, Redland and Montpelier. Flat, worn and damaged tyres are replaced at homes, workplaces and suitable street or roadside locations where access is safe.",
+  provider: { "@id": BUSINESS_ID },
+  areaServed: ["Bishopston", ...areasServed.map(({ name }) => name)].map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": PAGE_URL + "#faq",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://rapid-tyres.com" },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Areas We Serve",
+      item: "https://rapid-tyres.com/areas-we-cover",
+    },
+    { "@type": "ListItem", position: 3, name: "Bishopston", item: PAGE_URL },
+  ],
+};
 
 const locationPinSvg = (
   <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden>
@@ -150,6 +287,13 @@ const locationPinSvg = (
 export default function Page() {
   return (
     <>
+      {[serviceSchema, faqSchema, breadcrumbSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+      ))}
       <Header />
       <main>
         {/* Hero */}
@@ -167,15 +311,15 @@ export default function Page() {
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-500/20 px-4 py-1.5 text-sm font-medium text-orange-300 ring-1 ring-orange-500/30">
                 {locationPinSvg}
-                Bishopton, Bristol
+                Bishopston, Bristol BS7
               </div>
               <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
                 Mobile Tyre Fitting in{" "}
-                <span className="text-orange-400">Bishopton</span>
+                <span className="text-orange-400">Bishopston</span>, Bristol
               </h1>
               <p className="mb-8 text-lg text-zinc-300 sm:text-xl">
                 A tyre problem can stop your plans immediately, especially when the vehicle is no
-                longer safe to drive. Rapid Mobile Tyres provides mobile tyre fitting in Bishopton,
+                longer safe to drive. Rapid Mobile Tyres provides mobile tyre fitting in Bishopston,
                 bringing tyre replacement directly to your home, workplace or suitable roadside
                 location — 24/7 for cars, vans and SUVs.
               </p>
@@ -225,7 +369,7 @@ export default function Page() {
                 <p className="mb-8 text-zinc-600">
                   Traditional tyre fitting means taking the vehicle to the tyre centre. Mobile
                   fitting works the other way around — the tyre service comes to the vehicle. Our
-                  mobile tyre fitters in Bishopton can attend suitable residential locations,
+                  mobile tyre fitters in Bishopston can attend suitable residential locations,
                   workplaces and roadside positions, helping you avoid driving unnecessarily on a
                   damaged or completely flat tyre.
                 </p>
@@ -248,7 +392,7 @@ export default function Page() {
                         >
                           tyre replacement at home
                         </Link>{" "}
-                        in Bishopton on your driveway or at another appropriate residential location.
+                        in Bishopston on your driveway or at another appropriate residential location.
                         Home fitting can also be arranged when tyres are worn and due for replacement.
                       </p>
                     </div>
@@ -290,7 +434,7 @@ export default function Page() {
                       </h3>
                       <p className="text-zinc-600">
                         A blowout or sudden loss of pressure can leave you unable to continue
-                        driving safely. Our roadside tyre assistance in Bishopton can attend
+                        driving safely. Our roadside tyre assistance in Bishopston can attend
                         suitable locations where there is safe and permitted access. If your vehicle
                         is stopped in a hazardous position, personal safety should come first —
                         follow the appropriate roadside guidance before arranging assistance.
@@ -323,11 +467,11 @@ export default function Page() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
-                Emergency Mobile Tyre Fitting in Bishopton
+                Emergency Mobile Tyre Fitting in Bishopston
               </h2>
               <p className="mx-auto max-w-2xl text-zinc-600">
                 Some tyre problems develop gradually, while others happen with no warning at all.
-                Rapid Mobile Tyres provides emergency tyre fitting in Bishopton for unexpected
+                Rapid Mobile Tyres provides emergency tyre fitting in Bishopston for unexpected
                 punctures, blowouts, sidewall damage and tyres that can no longer be driven on
                 safely.
               </p>
@@ -490,10 +634,10 @@ export default function Page() {
                 Mobile Tyre Assistance Around Gloucester Road and the A38
               </h2>
               <p className="mb-4 text-zinc-300">
-                The Bishopston area of Bristol is closely associated with Gloucester Road, which
-                forms part of the A38 and is one of the major transport routes towards Bristol city
-                centre. The A38 corridor serves Bishopton, Horfield and neighbouring parts of the
-                city.
+                Gloucester Road is Bishopston&apos;s main street: a long run of independent shops
+                with homes on either side, part of the A38 and in the BS7 postcode district
+                {" ("}<SourceLink {...GLOUCESTER_ROAD_SOURCE} className="text-orange-400 hover:underline" />
+                {"). "}To the north, the A38 continues through Horfield towards Filton and the M5.
               </p>
               <p className="mb-4 text-zinc-300">
                 Busy urban roads can make an unexpected tyre problem particularly disruptive,
@@ -507,6 +651,62 @@ export default function Page() {
                 stopped.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-zinc-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Flat Tyre on a Bishopston Side Street
+            </h2>
+            <p className="mb-4 max-w-2xl text-zinc-600">
+              On the terraced side streets near Gloucester Road, cars are often parked in a row.
+              A tyre can usually be changed where the car is parked, as long as there is safe
+              room beside the flat wheel. When you call, tell us:
+            </p>
+            <ul className="mb-4 max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li>
+                <strong>which wheel is flat</strong>{" "}and whether the car is tight against the
+                kerb, a wall or another car;
+              </li>
+              <li>
+                <strong>the street and house number,</strong>{" "}or the nearest shop if you are
+                on Gloucester Road;
+              </li>
+              <li>
+                <strong>anything that limits access,</strong>{" "}such as a narrow pavement, a
+                dropped kerb you shouldn&apos;t block or a car parked very close behind.
+              </li>
+            </ul>
+            <p className="max-w-2xl text-zinc-600">
+              If there isn&apos;t room to work safely where the car is, we&apos;ll tell you on the
+              phone rather than when we arrive.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              If a Tyre Goes While You&apos;re Driving Through Bishopston
+            </h2>
+            <ul className="max-w-2xl list-disc space-y-3 pl-5 text-zinc-600">
+              <li>
+                <strong>Stop as soon as you can do so safely.</strong>{" "}If a quiet side street
+                off Gloucester Road is within safe reach, look for a suitable place to pull over,
+                away from bus stops, junctions and loading bays.
+              </li>
+              <li>
+                <strong>Use your hazard lights if you are causing an obstruction.</strong>{" "}
+                If everyone can get out safely, use the pavement side and move away from the
+                vehicle and traffic{" ("}<SourceLink {...HIGHWAY_CODE_SOURCE} />{")."}
+              </li>
+              <li>
+                <strong>Don&apos;t try to change the wheel next to passing traffic.</strong>{" "}
+                Once you are safe, call{" "}<strong>07494 247246</strong>{" "}with the street,
+                a nearby landmark and your tyre size. We only work where it is safe and permitted.
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -524,7 +724,7 @@ export default function Page() {
                   width, profile, rim diameter, load index and speed rating.
                 </p>
                 <p className="mb-4 text-zinc-600">
-                  Our mobile tyre replacement in Bishopton can include different tyre options
+                  Our mobile tyre replacement in Bishopston can include different tyre options
                   depending on the specification required and current stock availability. If you are
                   unsure what information to provide, the tyre size printed on the sidewall is
                   usually the best place to start.
@@ -608,7 +808,7 @@ export default function Page() {
                     />
                   ),
                   title: "24/7 Availability",
-                  body: "Rapid Mobile Tyres provides 24 hour mobile tyre fitting in Bishopton for both unexpected failures and planned tyre replacement.",
+                  body: "Rapid Mobile Tyres provides 24 hour mobile tyre fitting in Bishopston for both unexpected failures and planned tyre replacement.",
                 },
                 {
                   icon: (
@@ -661,16 +861,17 @@ export default function Page() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10">
               <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
-                Covering Bishopton and Nearby Bristol Neighbourhoods
+                Covering Bishopston and Nearby Bristol Neighbourhoods
               </h2>
               <p className="max-w-2xl text-zinc-600">
-                The local area is closely connected with Bishopston, Horfield, St Andrew&apos;s,
-                Redland and Montpelier, with Gloucester Road acting as one of the main routes
-                through this part of Bristol. Because our mobile service operates across{" "}
+                Bishopston sits beside Horfield and Redland in north Bristol, with St Andrew&apos;s
+                and Montpelier close by{" ("}<SourceLink {...BISHOPSTON_SOURCE} />
+                {"). "}Gloucester Road runs through the middle of it. Because our mobile service
+                operates across{" "}
                 <Link href="/" className="text-orange-500 hover:underline">
                   Bristol
                 </Link>{" "}
-                and surrounding areas, assistance may also be available beyond Bishopton itself. If
+                and surrounding areas, assistance may also be available beyond Bishopston itself. If
                 you are unsure whether your exact location is covered, provide your postcode when
                 calling so current coverage and technician availability can be checked.
               </p>
@@ -695,6 +896,32 @@ export default function Page() {
                 )
               )}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-zinc-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-extrabold text-zinc-900">
+              Bishopston, BS7 — Not Bishopton in Scotland
+            </h2>
+            <p className="max-w-2xl text-zinc-600">
+              This page covers <strong>Bishopston</strong>, the suburb in north Bristol in the{" "}
+              <strong>BS7 postcode district</strong>
+              {" ("}<SourceLink {...BISHOPSTON_SOURCE} />{"). "}
+              Bishopton, without the &quot;s&quot;, is a village near Erskine in Renfrewshire,
+              Scotland{" ("}<SourceLink {...BISHOPTON_SOURCE} />{"), "}which we don&apos;t cover.
+              If you are in Bishopston, a full BS7 postcode is the quickest way to get a technician
+              to the right street. For other help in Bristol, see{" "}
+              <Link href="/emergency-mobile-tyre-fitting-bristol" className="text-orange-500 hover:underline">
+                emergency tyre fitting
+              </Link>{", "}
+              <Link href="/tyre-replacement-at-home-bristol" className="text-orange-500 hover:underline">
+                tyre replacement at home
+              </Link>{" "}and{" "}
+              <Link href="/mobile-car-tyre-fitting-bristol" className="text-orange-500 hover:underline">
+                mobile car tyre fitting
+              </Link>{"."}
+            </p>
           </div>
         </section>
 
@@ -771,7 +998,7 @@ export default function Page() {
                 {
                   href: "/fuel-delivery",
                   title: "Emergency Fuel Delivery",
-                  body: "Run out of fuel in or near Bishopton? Our emergency fuel delivery service can bring the right fuel to your location.",
+                  body: "Run out of fuel in or near Bishopston? Our emergency fuel delivery service can bring the right fuel to your location.",
                   icon: (
                     <path
                       fillRule="evenodd"
@@ -803,7 +1030,9 @@ export default function Page() {
 
         <Testimonials />
 
-        <Faq items={faqs} />
+        <div id="faq">
+          <Faq items={faqs} renderAllAnswers />
+        </div>
 
         {/* Final CTA */}
         <section className="relative bg-zinc-900 py-20 text-white overflow-hidden">
@@ -817,12 +1046,12 @@ export default function Page() {
           </div>
           <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="mb-4 text-3xl font-extrabold sm:text-4xl">
-              Need Mobile Tyre Fitting in Bishopton?
+              Need Mobile Tyre Fitting in Bishopston?
             </h2>
             <p className="mx-auto mb-8 max-w-2xl text-zinc-300">
               A flat, damaged or worn tyre does not necessarily mean arranging recovery or
               attempting to drive to a garage. Rapid Mobile Tyres can bring mobile tyre fitting in
-              Bishopton directly to your home, workplace or suitable roadside location. Contact us
+              Bishopston directly to your home, workplace or suitable roadside location. Contact us
               with your vehicle details, tyre size and location, and we can check the appropriate
               tyre and technician availability for your callout.
             </p>
