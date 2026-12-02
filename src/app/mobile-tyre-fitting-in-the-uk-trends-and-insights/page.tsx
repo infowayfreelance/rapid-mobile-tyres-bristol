@@ -229,7 +229,8 @@ const sections = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li>
-          <strong>Mobile fitting is growing alongside garages, not replacing them.</strong> A June
+          <strong>Mobile fitting is growing alongside garages, not replacing them.</strong>{" "}
+          A June
           2026 Tyre News Media analysis expects mobile and on-site fitting to take a larger share
           of tyre retail, especially where convenience and downtime matter most, while some jobs
           still need a workshop&apos;s ramps and alignment equipment
@@ -337,7 +338,8 @@ const sections = [
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>You&apos;re allowed to have work done there.</strong> Check with the site or
+            <strong>You&apos;re allowed to have work done there.</strong>{" "}
+            Check with the site or
             car park operator if you&apos;re not sure.
           </li>
           <li>
@@ -345,7 +347,8 @@ const sections = [
             level ground, not boxed in, with space for the technician to work safely.
           </li>
           <li>
-            <strong>Access is clear.</strong> Tell us about barriers, security gates, allocated
+            <strong>Access is clear.</strong>{" "}
+            Tell us about barriers, security gates, allocated
             bays or height-restricted car parks when you book, and let reception or security
             know we&apos;re coming.
           </li>
