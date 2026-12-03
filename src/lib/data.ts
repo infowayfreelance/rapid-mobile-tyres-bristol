@@ -204,6 +204,20 @@ export const faqs = [
 
 export const testimonials = [
   {
+    name: "Max RG",
+    timeAgo: "",
+    text: "Great service, quick and easy to contact. Price good as well. Thanks for your assistance 👍🏻",
+    googleReviewUrl: "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2t0c00wSkhUa0Y2WjFjMGRHZFZZblpJTFdoYVdYYxAB!2m1!1s0x0:0x9f066a077fbfa6eb",
+    avatarSrc: "/reviews/2724bb3043-avatar.png",
+  },
+  {
+    name: "Chris Payze",
+    timeAgo: "",
+    text: "Excellent communication (polite and friendly) via WhatsApp, found the exact tyre match, collected it and came out to fit it all within a few hours. Fitter was friendly and quick too. Zero complaints from me!",
+    googleReviewUrl: "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT201c05sOW9lbXhYUW1kT1ZtSndUVEJHTm5sVlEyYxAB!2m1!1s0x0:0x9f066a077fbfa6eb",
+    avatarSrc: "/reviews/3a225c3975-avatar.png",
+  },
+  {
     name: "Dipali Davda",
     timeAgo: "2 months ago",
     text: "Had a tyre blow out after hitting a pothole and was stranded. Called Rapid Mobile Tyre Services and honestly couldn't believe how quick he was. He arrived within about an hour, changed the tyre fast, and even checked the rest of the car to make sure everything was okay. Brilliant service, professional and reliable. Highly recommend!",
