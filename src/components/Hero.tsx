@@ -33,7 +33,7 @@ export default function Hero() {
           href={googleReviewsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Read 324 Google reviews for Rapid Mobile Tyres Bristol"
+          aria-label="Read 332 Google reviews for Rapid Mobile Tyres Bristol"
           className="group flex flex-col items-center gap-0.5 justify-self-stretch rounded-xl border border-zinc-200 bg-white px-4 py-1.5 text-center shadow-sm transition hover:border-orange-300 hover:shadow-md sm:inline-flex sm:items-start sm:gap-2 sm:justify-self-start sm:py-3 sm:text-left lg:col-start-1 lg:row-start-2 lg:mb-5"
         >
           <span className="text-xs/4 font-extrabold uppercase tracking-[0.12em] text-zinc-900 sm:text-sm">
@@ -56,7 +56,7 @@ export default function Hero() {
               ★★★★★
             </span>
             <span className="font-semibold text-zinc-600 underline decoration-zinc-300 underline-offset-2 transition group-hover:text-orange-600">
-              324 Google reviews
+              332 Google reviews
             </span>
           </span>
         </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const CHAR_LIMIT = 280;
 
@@ -8,6 +9,8 @@ interface Review {
   name: string;
   timeAgo: string;
   text: string;
+  googleReviewUrl?: string;
+  avatarSrc?: string;
 }
 
 function GoogleG() {
@@ -59,15 +62,16 @@ export default function ReviewCard({
       {/* Card header */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-            style={{ backgroundColor: color }}
-          >
-            {initials}
-          </div>
+          {review.avatarSrc ? (
+            <Image src={review.avatarSrc} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover" />
+          ) : (
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: color }}>
+              {initials}
+            </div>
+          )}
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-zinc-900">{review.name}</p>
-            <p className="text-xs text-zinc-500">{review.timeAgo}</p>
+            {review.timeAgo ? <p className="text-xs text-zinc-500">{review.timeAgo}</p> : null}
           </div>
         </div>
         <GoogleG />
@@ -93,7 +97,7 @@ export default function ReviewCard({
 
       {/* Footer link */}
       <a
-        href={googleReviewsUrl}
+        href={review.googleReviewUrl ?? googleReviewsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-4 inline-flex items-center gap-1 text-xs text-[#1a73e8] hover:underline"

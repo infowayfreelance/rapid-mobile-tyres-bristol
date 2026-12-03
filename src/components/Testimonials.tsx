@@ -67,7 +67,7 @@ export default function Testimonials({
           {visibleReviews.map((t, i) => (
             <ReviewCard
               key={`${t.name}-${i}`}
-              review={{ name: t.name, timeAgo: t.timeAgo, text: t.text }}
+              review={{ name: t.name, timeAgo: t.timeAgo, text: t.text, googleReviewUrl: t.googleReviewUrl, avatarSrc: t.avatarSrc }}
               color={avatarColors[i % avatarColors.length]}
               googleReviewsUrl={GOOGLE_REVIEWS_URL}
             />
