@@ -6,16 +6,48 @@ import Footer from "@/components/Footer";
 import StepList from "@/components/StepList";
 import FeatureGrid from "@/components/FeatureGrid";
 import Faq from "@/components/Faq";
+import { BUSINESS_ID } from "@/lib/businessSchema";
 import { siteConfig } from "@/lib/data";
 
+const PAGE_URL = "https://rapid-tyres.com/emergency-mobile-tyre-fitting-bristol";
+const TITLE = "24 Hour Emergency Tyre Fitting Bristol | Rapid Mobile Tyres";
+const DESCRIPTION =
+  "24/7 emergency tyre fitting in Bristol for flat, blown or damaged tyres at the roadside, at home or at work. Usual arrival 45–60 min. Call 07494 247246.";
+const SOCIAL_IMAGE = "/rapid-mobile-tyres-open-graph.webp";
+const HIGHWAY_CODE_URL = "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287";
+const HIGHWAY_CODE_LABEL = "The Highway Code, rules 275 to 287";
+
 export const metadata: Metadata = {
-  title: "Emergency Tyre Fitting Bristol | 24/7 Mobile Service",
-  description:
-    "24/7 emergency mobile tyre fitting in Bristol — highly rated technicians reach you fast for flat, blown or damaged tyres, any time, any day.",
-  alternates: {
-    canonical: "https://rapid-tyres.com/emergency-mobile-tyre-fitting-bristol",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: "website",
+    images: [{ url: SOCIAL_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
 };
+
+function HighwayCodeLink() {
+  return (
+    <a
+      href={HIGHWAY_CODE_URL}
+      target="_blank"
+      rel="noopener"
+      className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500"
+    >
+      {HIGHWAY_CODE_LABEL}
+    </a>
+  );
+}
 
 const stats = [
   { value: "24/7", label: "Emergency callouts" },
@@ -28,17 +60,17 @@ const emergencySituations = [
   {
     title: "Roadside Flat Tyre",
     description:
-      "Stuck on the hard shoulder or a side street with a completely flat tyre? We carry stock across a wide range of sizes and fit on the spot, so you're back on the road fast.",
+      "Stuck in a lay-by, a car park or a side street with a completely flat tyre? We carry stock across a wide range of sizes and fit on the spot, so you're back on the road fast.",
   },
   {
-    title: "Motorway Blowout",
+    title: "Blowout on a Fast Road",
     description:
-      "A blowout at speed is dangerous. Pull over safely, switch your hazards on, and call us — our technicians are equipped to work on motorway verges and dual carriageways.",
+      "A blowout at speed is dangerous. Get to a safe place if you can, switch on your hazard lights and leave by the side away from traffic only if it is safe to do so. On a motorway, call a breakdown recovery service, or stay belted in with your hazards on and call 999 if you can't get out safely. Call us for fitting once the car is off the motorway and somewhere safe and permitted.",
   },
   {
     title: "Pothole Damage",
     description:
-      "A sharp pothole impact can burst a tyre instantly or cause hidden sidewall damage. We assess and replace on-site if the tyre is beyond repair.",
+      "A sharp pothole impact can burst a tyre instantly or cause hidden sidewall damage. We check the tyre and replace it on site if it is damaged.",
   },
   {
     title: "Slow Puncture at Home",
@@ -51,9 +83,9 @@ const emergencySituations = [
       "Tyre emergencies don't keep office hours. Whether it's midnight or 4 am, our 24/7 team will respond to your call and get you moving again safely.",
   },
   {
-    title: "TPMS Warning Light",
+    title: "No Usable Spare",
     description:
-      "A tyre pressure monitoring system alert can signal a puncture before you notice it. Call us to have the tyre inspected and replaced if necessary — before a slow leak becomes a blowout.",
+      "Many cars now come with a space-saver or an inflation kit instead of a full-size spare. Read us the tyre size and we'll check we have a replacement before a technician sets off.",
   },
 ];
 
@@ -71,7 +103,7 @@ const steps = [
   {
     title: "Tyre Fitted on the Spot",
     description:
-      "Our technician fits your new tyre at the roadside, your driveway, or wherever you're parked. We torque the wheel to the manufacturer's specification before we leave.",
+      "Our technician fits your new tyre at your driveway or another location where it is safe and permitted to work. We torque the wheel to the manufacturer's specification before we leave.",
   },
 ];
 
@@ -92,9 +124,9 @@ const whyChoose = [
       "Every job is handled by an experienced tyre technician using professional-grade equipment — no shortcuts, no guesswork.",
   },
   {
-    title: "No Hidden Charges",
+    title: "Price Confirmed First",
     description:
-      "We quote upfront before any work begins. The price you're given is the price you pay — no call-out surprises.",
+      "We confirm the price for your tyre size on the phone before a technician sets off.",
   },
 ];
 
@@ -105,33 +137,42 @@ const vehicleTypes = [
   },
   {
     title: "SUVs & 4×4s",
-    description: "High-load SUV and 4×4 tyres including run-flat replacements and larger rim sizes.",
+    description: "High-load SUV and 4×4 tyres, including larger rim sizes.",
   },
   {
     title: "Vans & Light Commercial",
     description: "Heavy-duty van tyres built for load-carrying — ideal for tradespeople and couriers.",
   },
   {
-    title: "Specialist & Run-Flat",
-    description: "Run-flat replacements and specialist tyre types fitted to manufacturer specification.",
+    title: "Not Sure of the Size?",
+    description: "Read us the numbers on the tyre sidewall, such as 205/55 R16, and we'll check we have a match on the van before setting off.",
   },
 ];
+
+const motorwayBeforeSource =
+  "Get yourself safe first. If you can, leave the motorway at the next exit or pull into a service area. Otherwise, pull as far left as you safely can into an emergency area or onto the hard shoulder and turn on your hazard lights. If you can get out safely, leave by the side away from traffic and wait well clear of the car, behind a barrier where there is one. The Highway Code says not to attempt repairs on a motorway (";
+const motorwayAfterSource =
+  "). If you can't get out safely, stay belted in with your hazard lights on and call 999 immediately for the police. Otherwise, call a breakdown recovery service if you're still on the motorway. Once the car is off the motorway and somewhere safe and permitted, call us on 07494 247246 to fit the tyre.";
 
 const faqs = [
   {
     question: "How quickly can you reach me for an emergency tyre fitting?",
     answer:
-      `We aim to reach you within 45–60 minutes anywhere in the South West and surrounding areas. Exact timing depends on traffic and your location. Call us on 07494 247246 for a real-time ETA.`,
+      "We aim to reach you within 45–60 minutes anywhere in the South West and surrounding areas. Exact timing depends on traffic and your location. Call us on 07494 247246 for a real-time ETA.",
   },
   {
     question: "Is your emergency tyre fitting service genuinely available 24 hours a day?",
     answer:
-      "Yes — we operate around the clock, every day of the year including bank holidays and weekends. There is no additional surcharge just for calling out of hours; we quote the full price upfront before any work starts.",
+      "Yes — we operate around the clock, every day of the year including bank holidays and weekends. We confirm the full price before any work starts.",
   },
   {
     question: "Can you come to a motorway or dual carriageway?",
-    answer:
-      "Yes. Our technicians are trained and equipped to work safely at the roadside, including on motorway hard shoulders. Switch your hazard lights on, move as far from the carriageway as possible, and call us immediately.",
+    answer: motorwayBeforeSource + HIGHWAY_CODE_LABEL + motorwayAfterSource,
+    answerContent: (
+      <>
+        {motorwayBeforeSource}<HighwayCodeLink />{motorwayAfterSource}
+      </>
+    ),
   },
   {
     question: "How do I know which tyre size I need?",
@@ -141,12 +182,37 @@ const faqs = [
   {
     question: "Do you carry tyres in stock or do I have to wait for parts?",
     answer:
-      "Our vans carry a wide range of tyre sizes for the most common cars, SUVs, and light commercial vehicles. In the vast majority of emergency callouts we can fit on the spot without needing to source parts separately.",
+      "Our vans carry a wide range of tyre sizes for the most common cars, SUVs, and light commercial vehicles. In most emergency callouts we can fit on the spot without needing to source parts separately.",
   },
   {
     question: "What does emergency mobile tyre fitting cost?",
     answer:
-      "Our pricing is transparent and quoted upfront before work begins. The final cost depends on your tyre size and vehicle type. Call us on 07494 247246 for an immediate quote — there are no hidden charges.",
+      "The cost depends on your tyre size and vehicle type, and we confirm it before a technician sets off. Call us on 07494 247246 with the size from the tyre sidewall for a quote.",
+  },
+  {
+    question: "I don't have a usable spare. Can you still help?",
+    answer:
+      "Yes. Many cars come with a space-saver or an inflation kit instead of a full-size spare. Read us the size from the tyre sidewall and we'll check we have a replacement before a technician sets off, so the new tyre is fitted where the car is.",
+  },
+  {
+    question: "Should I drive to a garage on a flat tyre?",
+    answer:
+      "No. Driving on a flat tyre can damage the wheel and make the car harder to control. Stop as soon as you can do so safely, put your hazard lights on if your vehicle is causing an obstruction and call 07494 247246 with your location.",
+  },
+  {
+    question: "What should I do while I wait for the technician?",
+    answer:
+      "If you can get out safely, wait well away from the car and traffic. If the vehicle is causing an obstruction, put its hazard lights on. Keep your phone switched on so the technician can call you to find the car, and tell us if anything about your location changes.",
+  },
+  {
+    question: "Which parts of Bristol do you cover for emergency tyre callouts?",
+    answer:
+      "We attend emergency callouts across Bristol, including the city centre, Clifton, Redland, Bishopston, Southville, Bedminster, Knowle, Brislington, Fishponds, Filton, Shirehampton and Avonmouth. If you are outside these areas, call with your postcode and we'll tell you whether we can reach you.",
+  },
+  {
+    question: "Can you come out late at night?",
+    answer:
+      "Yes. Emergency callouts are taken 24 hours a day, including nights, weekends and bank holidays. At night, a postcode or a shared map pin and a nearby landmark help the technician find you quickly.",
   },
 ];
 
@@ -156,9 +222,62 @@ const bristolAreas = [
   "Shirehampton", "Avonmouth",
 ];
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": PAGE_URL + "#service",
+  name: "24 Hour Emergency Mobile Tyre Fitting in Bristol",
+  serviceType: "Emergency mobile tyre fitting",
+  url: PAGE_URL,
+  description:
+    "24/7 emergency mobile tyre fitting for cars, SUVs and vans in Bristol. Flat, blown and damaged tyres are replaced at the roadside, at home or at work where it is safe and permitted.",
+  provider: { "@id": BUSINESS_ID },
+  areaServed: ["Bristol", ...bristolAreas.slice(1)].map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+  availableChannel: {
+    "@type": "ServiceChannel",
+    servicePhone: {
+      "@type": "ContactPoint",
+      telephone: "+447494247246",
+      contactType: "emergency tyre callout",
+      availableLanguage: "en-GB",
+    },
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": PAGE_URL + "#faq",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://rapid-tyres.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://rapid-tyres.com/services" },
+    { "@type": "ListItem", position: 3, name: "Emergency Tyre Fitting", item: PAGE_URL },
+  ],
+};
+
 export default function EmergencyMobileTyreFittingBristolPage() {
   return (
     <>
+      {[serviceSchema, faqSchema, breadcrumbSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+      ))}
       <Header />
       <main className="flex-1">
         {/* Split hero */}
@@ -193,7 +312,7 @@ export default function EmergencyMobileTyreFittingBristolPage() {
                   Our mobile tyre fitting service
                 </Link>{" "}
                 covers both planned and emergency callouts, but this page focuses on exactly that:
-                urgent, fast-response tyre replacement — any time, any location.
+                urgent, fast-response tyre replacement at any time where it is safe and permitted to work.
               </p>
 
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -285,6 +404,60 @@ export default function EmergencyMobileTyreFittingBristolPage() {
 
         <StepList steps={steps} />
 
+        <section className="bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="mx-auto max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+                Flat or Blowout in Bristol: What to Do First
+              </h2>
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-zinc-600">
+                <li>
+                  <strong>Stop as soon as you can do so safely.</strong>{" "}Look for a side street,
+                  car park or lay-by, away from junctions, bus stops and bends.
+                </li>
+                <li>
+                  <strong>Use your hazard lights if you are causing an obstruction.</strong>{" "}
+                  If you can leave the car safely, get out on the side away from traffic and
+                  wait well away from the car{" ("}<HighwayCodeLink />{")."}
+                </li>
+                <li>
+                  <strong>Don&apos;t drive on to a garage on the flat.</strong>{" "}It can damage
+                  the wheel and make the car harder to control.
+                </li>
+                <li>
+                  <strong>Call 07494 247246</strong>{" "}with your postcode or a shared map pin,
+                  a nearby landmark and the tyre size from the sidewall if you can read it safely.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-zinc-50 py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="mx-auto max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+                On the M4, M5 or M32? Get Safe Before You Call Us
+              </h2>
+              <p className="mt-4 text-zinc-600">
+                The M4, M5 and M32 serve Bristol, and a tyre that fails at motorway speed needs
+                a different plan. If you can, leave at the next exit or pull into a service area.
+                If you can&apos;t, pull into an emergency area or onto the hard shoulder if you
+                can reach one safely. Put on your hazard lights. If it&apos;s safe to get out,
+                use the side away from traffic and wait well clear of the car, behind a barrier
+                where there is one.
+              </p>
+              <p className="mt-4 text-zinc-600">
+                The Highway Code says not to attempt repairs on a motorway. If you can&apos;t get
+                out safely, stay belted in with your hazard lights on and call 999 immediately
+                for the police. If you&apos;re safely out of the car but still on the motorway,
+                call a breakdown recovery service. Once the car is off the motorway and somewhere
+                safe and permitted, such as at home or at work, call us to fit the replacement there.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Photo showcase */}
         <section className="bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6 sm:px-10">
@@ -297,7 +470,7 @@ export default function EmergencyMobileTyreFittingBristolPage() {
               </h2>
               <p className="mt-4 text-zinc-600">
                 From a split sidewall to a flat outside your front door, our technicians carry the
-                stock and equipment to sort it wherever your vehicle is.
+                stock and equipment to help where it is safe and permitted to work.
               </p>
             </div>
 
@@ -430,7 +603,52 @@ export default function EmergencyMobileTyreFittingBristolPage() {
           </div>
         </section>
 
-        <Faq items={faqs} />
+        <section className="bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="mx-auto max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+                Emergency Tyre Fitting or a Planned Replacement?
+              </h2>
+              <ul className="mt-4 list-disc space-y-3 pl-5 text-zinc-600">
+                <li>
+                  <strong>Flat, blown or damaged tyre and you can&apos;t drive on:</strong>{" "}
+                  stay on this page and call 07494 247246, day or night.
+                </li>
+                <li>
+                  <strong>Worn tyres you want changed at a time that suits you:</strong>{" "}see{" "}
+                  <Link href="/tyre-replacement-at-home-bristol" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    tyre replacement at home
+                  </Link>{" "}or{" "}
+                  <Link href="/mobile-car-tyre-fitting-bristol" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    mobile car tyre fitting
+                  </Link>{"."}
+                </li>
+                <li>
+                  <strong>Van or SUV:</strong>{" "}see{" "}
+                  <Link href="/mobile-van-tyre-fitting-bristol" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    van tyre fitting
+                  </Link>{" "}and{" "}
+                  <Link href="/suv-tyre-fitting-bristol" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    SUV tyre fitting
+                  </Link>{"."}
+                </li>
+                <li>
+                  <strong>The tyre is fine but the car won&apos;t start or is out of fuel:</strong>{" "}see{" "}
+                  <Link href="/jumpstarts" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    jump starts
+                  </Link>{" "}and{" "}
+                  <Link href="/fuel-delivery" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-500">
+                    fuel delivery
+                  </Link>{"."}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div id="faq">
+          <Faq items={faqs} renderAllAnswers />
+        </div>
 
         {/* Final CTA */}
         <section className="relative overflow-hidden bg-zinc-950 py-24 text-zinc-50 sm:py-28">
