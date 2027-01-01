@@ -105,7 +105,7 @@ export const localBusinessSchema = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
-    reviewCount: "332",
+    reviewCount: "347",
     bestRating: "5",
   },
 };
